@@ -1,0 +1,7 @@
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.box { background: #fff; border-radius: 20px; padding: 2.5rem; max-width: 400px; width: 100%; text-align: center; }
+.icon { font-size: 48px; margin-bottom: 1rem; }
+.box h2 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.box p  { font-size: 14px; color: var(--gray-500); line-height: 1.6; margin-bottom: 1.5rem; }
+.id  { background: var(--blue-light); color: var(--blue); padding: 8px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; display: inline-block; margin-bottom: 1.5rem; }
+.btn { padding: 12px 24px; background: var(--blue); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; }

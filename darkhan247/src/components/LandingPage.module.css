@@ -1,0 +1,895 @@
+/* ── LandingPage.module.css ── */
+.page {
+    min-height: 100vh;
+    background: #f0f4f8;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* 📊 Аналитик секцийн Layout */
+.analyticsSection {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.analyticsGrid {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 900px) {
+    .analyticsGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.statsWrapper h3,
+.rateCard h3 {
+    font-size: 18px;
+    color: #1e293b;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Дугуй Прогресс График */
+.rateCard {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.circleProgress {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 10px 0;
+}
+
+.circleBg {
+    fill: none;
+    stroke: #f1f5f9;
+    stroke-width: 10;
+}
+
+.circleFill {
+    fill: none;
+    stroke: #16a34a;
+    /* Ногоон өнгө */
+    stroke-width: 10;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    stroke-dasharray: 314;
+    transition: stroke-dashoffset 1s ease-in-out;
+}
+
+.circleText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.circleText span {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.circleText p {
+    font-size: 10px;
+    color: #64748b;
+    margin: 0;
+}
+
+.rateDesc {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+/* 🟢 Шууд шийдвэрлэлтийн урсгал (Ticker Line) */
+.liveFeedSection {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 12px 20px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    overflow: hidden;
+}
+
+.liveFeedHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 13px;
+    color: #16a34a;
+}
+
+/* Анивчдаг ногоон цэг */
+.pulse {
+    width: 8px;
+    height: 8px;
+    background: #16a34a;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+    animation: pulseKey 1.5s infinite;
+}
+
+@keyframes pulseKey {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+    }
+
+    70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
+    }
+
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+    }
+}
+
+.tickerWrapper {
+    display: flex;
+    gap: 40px;
+    animation: ticker 25s linear infinite;
+    white-space: nowrap;
+}
+
+.tickerItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.doneBadge {
+    background: #16a34a;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.tickerTitle {
+    color: #1e293b;
+}
+
+.tickerLocation {
+    color: #64748b;
+}
+
+@keyframes ticker {
+    0% {
+        transform: translate3d(5%, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-100%, 0, 0);
+    }
+}
+
+/* NAV */
+/* ── NAVBAR ── */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 68px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    box-shadow: 0 1px 20px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s ease;
+}
+
+.navBrand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    text-decoration: none;
+}
+
+.navIcon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #1a3a6b, #1a56db);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 4px 12px rgba(26, 86, 219, 0.25);
+    flex-shrink: 0;
+}
+
+.navTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.3px;
+}
+
+.navSub {
+    font-size: 10.5px;
+    color: #94a3b8;
+    margin-top: 1px;
+}
+
+/* Center nav links */
+.navMenu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex: 2;
+}
+
+.navLink {
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #475569;
+    padding: 6px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    position: relative;
+}
+
+.navLink:hover {
+    color: #1a56db;
+    background: #eff6ff;
+}
+
+/* Active indicator dot */
+.navLink::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 16px;
+    height: 2px;
+    background: #1a56db;
+    border-radius: 2px;
+    transition: transform 0.2s ease;
+}
+
+.navLink:hover::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+/* Right actions */
+.navActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+/* "Цэс нээх" ghost button */
+.linkBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: #475569;
+    border: 1.5px solid #e2e8f0;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.linkBtn:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+    color: #1e293b;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+}
+
+/* "Нэвтрэх" primary button */
+.navBtn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 22px;
+    background: linear-gradient(135deg, #1a56db, #2563eb);
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    box-shadow: 0 4px 14px rgba(26, 86, 219, 0.3);
+}
+
+.navBtn:hover {
+    background: linear-gradient(135deg, #1440a8, #1a56db);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(26, 86, 219, 0.4);
+}
+
+.navBtn:active {
+    transform: translateY(0);
+}
+
+/* HERO */
+.hero {
+    margin-top: 60px;
+    position: relative;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(120deg, #0d2356 0%, #1a3a7a 50%, #0a2060 100%);
+}
+
+.heroOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(10, 28, 80, 0.95) 0%, rgba(10, 28, 80, 0.7) 55%, rgba(10, 28, 80, 0.1) 100%);
+    z-index: 1;
+}
+
+.heroCity {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 60%;
+    background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1200&q=85') center/cover no-repeat;
+    filter: brightness(0.5) saturate(1.4) hue-rotate(200deg);
+}
+
+.heroContent {
+    position: relative;
+    z-index: 2;
+    padding: 3rem 2rem 3rem 4rem;
+    max-width: 600px;
+}
+
+.heroBadge {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
+    margin-bottom: 1.25rem;
+    backdrop-filter: blur(4px);
+}
+
+.heroTitle {
+    font-size: 44px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.heroAccent {
+    color: #60a5fa;
+}
+
+.heroDesc {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    max-width: 480px;
+}
+
+.heroBtns {
+    display: flex;
+    gap: 12px;
+}
+
+.btnPrimary {
+    padding: 12px 28px;
+    background: #fff;
+    color: #1a3a7a;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btnPrimary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.btnSecondary {
+    padding: 12px 28px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(4px);
+}
+
+.btnSecondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* STATS */
+.statsSection {
+    background: #fff;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.statsGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.statCard {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border-radius: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s;
+}
+
+.statCard:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.statIcon {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.statNum {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.statLabel {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* FEATURES */
+.features {
+    padding: 4rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.sectionHeader {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.sectionHeader h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.sectionHeader p {
+    font-size: 15px;
+    color: #6b7280;
+}
+
+.featuresGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.featureCard {
+    background: #fff;
+    border-radius: 16px;
+    padding: 1.75rem 1.25rem;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.featureCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.featureIcon {
+    font-size: 36px;
+    margin-bottom: 14px;
+}
+
+.featureCard h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.featureCard p {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+/* BOTTOM */
+.bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 0 2rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.newsCard {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    padding: 1.5rem;
+}
+
+.newsTitle {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.newsItem {
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.newsItem:last-child {
+    border-bottom: none;
+}
+
+.newsCat {
+    display: inline-block;
+    padding: 2px 8px;
+    background: #e8f0fe;
+    color: #1a56db;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 20px;
+    margin-bottom: 4px;
+}
+
+.newsText {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1e293b;
+    line-height: 1.4;
+}
+
+.newsDate {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+.cta {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #0d2356, #1a56db);
+}
+
+.ctaOverlay {
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600&q=70') center/cover no-repeat;
+    opacity: 0.12;
+}
+
+.ctaContent {
+    position: relative;
+    z-index: 1;
+    padding: 2.5rem;
+    color: #fff;
+}
+
+.ctaContent h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.ctaContent p {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 1.5rem;
+}
+
+.ctaBtn {
+    padding: 12px 28px;
+    background: #fff;
+    color: #1a3a7a;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.ctaBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.ctaContact {
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+/* FOOTER */
+.footer {
+    background: #1e293b;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+/* Хуудас бүхэлдээ зөөлөн scroll хийдэг болгох */
+.page {
+    scroll-behavior: smooth;
+}
+
+/* Навигацийн ерөнхий талбарыг 3 хуваах тохиргоо */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0 2rem;
+    height: 75px;
+}
+
+/* Логоны хэсгийг зүүн тийш шахах */
+.navBrand {
+    flex: 1;
+}
+
+/* Гол цэсний контейнер */
+.navMenu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    /* Цэс хоорондын зай */
+    flex: 2;
+    /* Гол хэсэгт илүү зай өгнө */
+}
+
+/* Цэсний линкүүд */
+.navLink {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 550;
+    color: #475569;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+/* Нэвтрэх товчийг баруун тийш шахах */
+.navBtn {
+    flex: none;
+    /* Товчны хэмжээг хэвээр үлдээх */
+}
+
+/* Навигаци доторх товчнуудын контейнер */
+.navActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Холбоос/Цэс товчлуур */
+.linkBtn {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.linkBtn:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+/* ── Хажуугийн Drawer-ийн Стилиуд ── */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 2000;
+}
+
+.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 380px;
+    height: 100vh;
+    background: #ffffff;
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+    z-index: 2001;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.drawerHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+
+.drawerHeader h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.closeBtn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.menuSectionTitle {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+}
+
+/* Сонгох цэсний элементүүд */
+.drawerItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-bottom: 12px;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+}
+
+.drawerItem:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    transform: translateY(-2px);
+}
+
+.itemIcon {
+    font-size: 20px;
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.itemTitle {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.itemDesc {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 20px 0;
+}
+
+.drawerSubLink {
+    display: block;
+    padding: 10px 12px;
+    color: #475569;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+.drawerSubLink:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Мобайл дэлгэцэнд зориулсан тохиргоо */
+@media (max-width: 480px) {
+    .drawer {
+        width: 100%;
+    }
+}

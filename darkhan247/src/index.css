@@ -1,0 +1,84 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue: #1a56db;
+  --blue-light: #e8f0fe;
+  --blue-mid: #3b6fd4;
+  --teal: #0d9488;
+  --teal-light: #e6f7f5;
+  --amber: #d97706;
+  --amber-light: #fef3c7;
+  --red: #dc2626;
+  --red-light: #fee2e2;
+  --green: #16a34a;
+  --green-light: #dcfce7;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-700: #334155;
+  --gray-900: #0f172a;
+  --font: 'Onest', sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+}
+.app-screen{min-height:100vh;background:transparent;display:flex;flex-direction:column}
+body {
+  font-family: var(--font);
+  color: var(--gray-900);
+  min-height: 100vh;
+  background-color: #f0f4ff;
+  background-image: 
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='300'%3E%3Cpath d='M-20 80 Q40 40 100 80 Q160 120 220 80 Q280 40 340 80 Q400 120 460 80' fill='none' stroke='%231a56db' stroke-width='1.2' opacity='0.07'/%3E%3Cpath d='M-20 110 Q50 65 110 105 Q170 145 230 105 Q290 65 350 105 Q410 145 470 105' fill='none' stroke='%231a56db' stroke-width='1' opacity='0.06'/%3E%3Cpath d='M-20 140 Q60 95 120 135 Q180 175 240 135 Q300 95 360 135 Q420 175 480 135' fill='none' stroke='%230d9488' stroke-width='1' opacity='0.055'/%3E%3Cpath d='M-20 170 Q55 125 115 165 Q175 205 235 165 Q295 125 355 165 Q415 205 475 165' fill='none' stroke='%231a56db' stroke-width='1' opacity='0.05'/%3E%3Cpath d='M-20 200 Q50 155 110 195 Q170 235 230 195 Q290 155 350 195 Q410 235 470 195' fill='none' stroke='%230d9488' stroke-width='0.8' opacity='0.045'/%3E%3Cpath d='M-20 230 Q60 185 120 225 Q180 265 240 225 Q300 185 360 225 Q420 265 480 225' fill='none' stroke='%231a56db' stroke-width='0.8' opacity='0.04'/%3E%3Cpath d='M-20 50 Q45 10 105 50 Q165 90 225 50 Q285 10 345 50 Q405 90 465 50' fill='none' stroke='%231a56db' stroke-width='1' opacity='0.05'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='200'%3E%3Cpolygon points='0,200 0,140 20,140 20,100 40,100 40,80 60,80 60,60 80,60 80,80 100,80 100,50 120,50 120,70 140,70 140,40 160,40 160,70 180,70 180,90 200,90 200,110 220,110 220,70 240,70 240,50 260,50 260,30 280,30 280,50 300,50 300,70 320,70 320,90 340,90 340,60 360,60 360,40 380,40 380,60 400,60 400,80 420,80 420,100 440,100 440,120 460,120 460,140 480,140 480,160 500,160 500,140 520,140 520,110 540,110 540,130 560,130 560,150 580,150 580,130 600,130 600,110 620,110 620,130 640,130 640,150 660,150 660,140 680,140 680,200' fill='%231a56db' opacity='0.04'/%3E%3C/svg%3E");
+  background-position: center center, center bottom;
+  background-repeat: repeat, no-repeat;
+  background-size: 400px 300px, 100% 200px;
+  background-attachment: fixed, fixed;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #d97706;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-inprogress {
+  background: #e8f0fe;
+  color: #1a56db;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-done {
+  background: #dcfce7;
+  color: #16a34a;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-rejected {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+button { font-family: var(--font); cursor: pointer; }
+input, select, textarea { font-family: var(--font); }
+.page-content {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

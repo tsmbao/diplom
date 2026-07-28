@@ -1,0 +1,5 @@
+.badge      { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.pending    { background: var(--amber-light); color: var(--amber); }
+.inprogress { background: var(--blue-light);  color: var(--blue);  }
+.done       { background: var(--green-light); color: var(--green); }
+.rejected   { background: var(--red-light);   color: var(--red);   }

@@ -1,0 +1,120 @@
+import { motion } from 'framer-motion'
+import { CATEGORIES } from '../data/data'
+import StatusBadge from './StatusBadge'
+import s from './HomePage.module.css'
+
+function catInfo(id) { 
+  return CATEGORIES.find(c => c.id === id) || { icon: '📌', name: 'Бусад' } 
+}
+
+// Анимацийн тохиргоо
+const containerVariants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: { staggerChildren: 0.1 }
+  }
+}
+
+const itemVariants = {
+  hidden: { y: 20, opacity: 0 },
+  visible: { 
+    y: 0, 
+    opacity: 1, 
+    transition: { type: 'spring', stiffness: 100 } 
+  }
+}
+
+
+export default function HomePage({ complaints, setPage }) {
+  const total      = complaints.length
+  const inprogress = complaints.filter(c => c.status === 'inprogress').length
+  const done       = complaints.filter(c => c.status === 'done').length
+
+  const lastComplaints = [...complaints].reverse().slice(0, 4);
+
+  return (
+    <motion.div 
+      className={s.page}
+      initial="hidden"
+      animate="visible"
+      variants={containerVariants}
+    >
+      {/* 1. Статистик хэсэг */}
+      <div className={s.stats}>
+        {[
+          { label: 'Нийт гомдол', num: total, color: s.blue },
+          { label: 'Хянагдаж байгаа', num: inprogress, color: s.teal },
+          { label: 'Шийдвэрлэгдсэн', num: done, color: s.amber }
+        ].map((stat, i) => (
+          <motion.div key={i} variants={itemVariants} className={s.statCard}>
+            <div className={`${s.num} ${stat.color}`}>{stat.num}</div>
+            <div className={s.lbl}>{stat.label}</div>
+          </motion.div>
+        ))}
+      </div>
+
+      {/* 2. Баннер хэсэг - Шөнийн хотын зурагтай */}
+      <motion.div 
+        variants={itemVariants}
+        className={s.welcome}
+      >
+        <div className={s.welcomeContent}>
+          <h2>Сайн байна уу? 👋</h2>
+          <p>Энэхүү системээр дамжуулан Дархан хотынхоо хөгжилд хувь нэмрээ оруулж, санал хүсэлтээ илгээгээрэй.</p>
+          <motion.button 
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className={s.btnWhite} 
+            onClick={() => setPage('submit')}
+          >
+            + Шинэ гомдол илгээх
+          </motion.button>
+        </div>
+
+        {/* Шөнийн хотын зураг - Public-аас дуудаж байна */}
+        <img 
+          src="/city_night.jpg" 
+          className={s.bannerImg} 
+          alt="Darkhan Night" 
+        />
+      </motion.div>
+
+      <h3 className={s.sectionTitle}>Миний сүүлийн гомдлууд</h3>
+      
+      {/* 3. Гомдлуудын жагсаалт */}
+      <div className={s.complaintList}>
+        {lastComplaints.map(c => {
+          const cat = catInfo(c.category_id || c.cat)
+          return (
+            <motion.div 
+              key={c.id} 
+              variants={itemVariants}
+              whileHover={{ x: 10, backgroundColor: '#fafafa' }}
+              className={s.card}
+            >
+              <div className={s.icon}>{cat.icon}</div>
+              <div className={s.info}>
+                <div className={s.title}>{c.title}</div>
+                <div className={s.meta}>{c.location} · {c.date || c.created_date}</div>
+              </div>
+              <StatusBadge status={c.status} />
+            </motion.div>
+          )
+        })}
+      </div>
+    </motion.div>
+  )
+  
+  return (
+    <div className={s.page}>
+      {/* 1. Арын фонны гоёлын шугамууд */}
+      <div className={s.topoOverlay}></div> 
+
+      {/* 2. Бусад агуулга (Stats, Welcome, List...) */}
+      <div className={s.content}>
+         {/* Таны өмнөх бүх код энд байна */}
+      </div>
+    </div>
+  )
+}
