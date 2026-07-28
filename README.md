@@ -59,3 +59,14 @@ node server.cjs
 
 **Хөгжүүлэгч:** Т.Цамбагарав
 <img width="1915" height="968" alt="Screenshot 2026-07-28 223637" src="https://github.com/user-attachments/assets/6db83846-12a6-40e7-baa3-871bd3a7ddf2" />
+<img width="1908" height="967" alt="Screenshot 2026-07-28 223657" src="https://github.com/user-attachments/assets/a3aa986f-8a97-4fab-a5fa-43d395f33c82" />
+<img width="1918" height="967" alt="Screenshot 2026-07-28 223709" src="https://github.com/user-attachments/assets/29eaa7ce-c302-4d46-b69e-0913740941ea" />
+<img width="1913" height="963" alt="Screenshot 2026-07-28 224127" src="https://github.com/user-attachments/assets/d4c65ac7-cd19-4cb0-a3a3-a68cd3f67ae1" />
+<img width="1898" height="945" alt="Screenshot 2026-07-28 224148" src="https://github.com/user-attachments/assets/1f43df2c-6813-4b19-b3ea-60e2828f57c0" />
+<img width="1896" height="962" alt="Screenshot 2026-07-28 224204" src="https://github.com/user-attachments/assets/86a47c94-2988-4618-ad9a-0c008723ea1e" />
+"Зурагт үзүүлснээр зөвхөн хэрэглэгчийн гүйцэтгэх эрхийг харуулав"
+
+
+
+
+
