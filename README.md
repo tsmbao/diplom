@@ -58,3 +58,4 @@ node server.cjs
 ---
 
 **Хөгжүүлэгч:** Т.Цамбагарав
+<img width="1915" height="968" alt="Screenshot 2026-07-28 223637" src="https://github.com/user-attachments/assets/6db83846-12a6-40e7-baa3-871bd3a7ddf2" />
